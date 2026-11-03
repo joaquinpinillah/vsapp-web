@@ -1,6 +1,6 @@
 # Sitio web vSApp Ltda.
 
-Sitio web corporativo de **vSApp Ltda.**, consultora chilena especialista en soluciones SAP PM (Mantenimiento de Planta), SAP PP (Planificación de Producción) y aplicaciones móviles conectadas a SAP S/4HANA y SAP ECC.
+Sitio web corporativo de **vSApp Ltda.**, consultora chilena especialista en soluciones SAP PM (Mantenimiento de Planta), SAP PP (Planificación de Producción) y aplicaciones móviles conectadas a SAP S/4HANA.
 
 ## Arquitectura
 
