@@ -4,24 +4,25 @@ Sitio web corporativo de **vSApp Ltda.**, consultora chilena especialista en sol
 
 ## Arquitectura
 
-Se optó por una **landing única con anclas** (`index.html`) en lugar de un sitio multipágina. Razones:
+Se optó por un un sitio multipáginas; `index.html`, `conozcanos.html`, `aplicaciones-moviles.html`, `servicios.html`. Esto con la decisión de poder tener mayor escalabilidad en cuanto a la evolución de los servicios que ofrece la empresa.
 
-- El contenido disponible (misión, 4 pilares de servicios, apps móviles, metodología, contacto) cabe cómodamente en un recorrido de scroll continuo, que es precisamente el patrón que usan consultoras boutique de referencia (McKinsey, BCG, Bain) en sus landings de línea de servicio.
-- Favorece el efecto de "storytelling" con microanimaciones on-scroll y una navegación fluida por anclas, reforzando la sensación de solidez y narrativa de valor.
-- Es más simple de mantener para un equipo pequeño y concentra todo el SEO de la página en una sola URL fuerte.
-
-Si en el futuro se requiere contenido extenso por sección (por ejemplo, casos de éxito detallados o un blog), se recomienda separar esas secciones en páginas propias (`casos.html`, `blog.html`, etc.) manteniendo `index.html` como landing principal.
 
 ## Estructura de carpetas
 
 ```
 00 Página Web/
-├── index.html          # Página única con todas las secciones ancladas
-├── README.md           # Este archivo
+├── index.html                     # Página inicial de presentación de VSAPP
+├── conozcamos.html                # Página que describe la experiencia y clientes con los que ha trabajado VSAPP
+├── aplicaciones-movibles.html     # Página que describe los servicios de aplicaciones móviles 
+├── servicios.html                 # Página que describe los tipos de servicios a nivel proyecto, mejoras, soporte, etc.
+├── README.md                      # Este archivo
 ├── css/
-│   └── styles.css      # Estilos (variables CSS, layout, responsive, animaciones)
+│   └── styles.css                 # Estilos (variables CSS, layout, responsive, animaciones)
 ├── js/
-│   └── main.js         # Lógica: navbar, scroll, animaciones, formulario, etc.
+│   └── main.js                    # Lógica: navbar, scroll, animaciones, formulario, etc.
+│   └── vsapp-dc.js                # Interacciones de la web (menú desplegable, selector de módulos).
+│   └── vsapp-hero.js              # Portada del Inicio: navbar flotante que toma fondo al bajar, y red de nodos animada.
+│   └── vsapp-motion.js            # Animación de carga común de todas las páginas.
 └── assets/
     └── img/             # Carpeta reservada para imágenes reales (logo, fotos, capturas de la app)
 ```
@@ -46,29 +47,10 @@ Si en el futuro se requiere contenido extenso por sección (por ejemplo, casos d
 
 Ambas se cargan vía Google Fonts en el `<head>` de `index.html`.
 
-## Cómo levantar el sitio localmente (VS Code)
-
-1. Abre la carpeta `00 Página Web` en VS Code (`Archivo → Abrir carpeta...`).
-2. Instala la extensión **Live Server** (autor: Ritwick Dey) desde el marketplace de extensiones, si no la tienes.
-3. Haz clic derecho sobre `index.html` en el explorador de archivos y selecciona **"Open with Live Server"**.
-4. El sitio se abrirá automáticamente en `http://127.0.0.1:5500` (o puerto similar) con recarga automática al guardar cambios.
-
-Alternativa sin extensión: puedes abrir `index.html` directamente con doble clic en el explorador de archivos de Windows — el sitio no requiere servidor ni build para funcionar, ya que es HTML/CSS/JS puro sin dependencias de compilación.
-
 ## Formulario de contacto
 
-El formulario (`#contacto`) está validado con JavaScript vanilla (nombre, correo, motivo, mensaje) y actualmente **simula el envío** (muestra un mensaje de confirmación sin enviar datos a ningún servidor). Para conectar un envío real, hay dos opciones documentadas directamente en `js/main.js` (función `submitForm`):
+Se deja en stadnby parar evaluación futura, requiere diseño, desarrollo e implementación.
 
-1. **Backend propio / servicio de formularios** (recomendado): reemplazar el `setTimeout` simulado por un `fetch()` hacia un endpoint (por ejemplo, un servicio como Formspree, o una función serverless propia).
-2. **Mailto directo**: generar un enlace `mailto:contacto@vsapp.cl` con los datos del formulario precargados en el asunto/cuerpo (solución más simple, pero depende del cliente de correo del usuario).
-
-## Cómo reemplazar los mockups de la app móvil por capturas reales
-
-En `index.html`, dentro de la sección `#app-movil`, busca el bloque `<div class="mobile-app__mockups">`. Cada `.phone` contiene un `.phone__screen` con un mockup en CSS puro (`.mockup-screen`). Para usar capturas reales:
-
-1. Coloca las imágenes en `assets/img/` (ej. `app-screen-1.png`, `app-screen-2.png`).
-2. Reemplaza el contenido de `.phone__screen` por una etiqueta `<img>` con la captura correspondiente y su `alt` descriptivo.
-3. Ajusta `object-fit: cover` y el `border-radius` heredado de `.phone__screen` en `css/styles.css` si es necesario.
 
 ## Accesibilidad
 
