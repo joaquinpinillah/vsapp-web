@@ -49,7 +49,7 @@ Ambas se cargan vía Google Fonts en el `<head>` de `index.html`.
 
 ## Formulario de contacto
 
-Se deja en stadnby parar evaluación futura, requiere diseño, desarrollo e implementación.
+Se deja en pausa para evaluación futura requiere; diseño, desarrollo e implementación.
 
 
 ## Accesibilidad
